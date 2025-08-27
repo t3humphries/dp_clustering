@@ -1,3 +1,10 @@
+
+# Edited version of [Google repo](https://github.com/google/differential-privacy/tree/main/learning/clustering) to allow for public dataset size
+Edited: 
+- default_clustering_params.py to use true dataset size rather than noising it
+
+
+
 # Differentially Private K-means Clustering (Experimental)
 
 This library provides a differentially private k-means clustering algorithm.

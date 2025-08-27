@@ -39,8 +39,6 @@ def default_tree_param(
     (default TreeParam, private count). The private count is provided so that
     it doesn't need to be re-computed.
   """
-  private_count = central_privacy_utils.get_private_count(
-      data.num_points, pcalc.count_privacy_param)
 
   # We can consider the noise as distributed amongst the points that are being
   # summed. The noise has l2-norm roughly sqrt(dimension) * sum_sigma,
@@ -54,7 +52,7 @@ def default_tree_param(
   # We want to at least have the ability to consider a node per cluster, even
   # if the noise might be higher than we'd like.
   min_num_points_in_node = min(num_points_in_node_for_low_noise,
-                               private_count // (2 * k))
+                               data.num_points // (2 * k))
 
   # min_num_points_in_node must always be at least 1. Note it's possible that
   # the private_count is negative, so we should ensure this max is done last.
@@ -67,5 +65,5 @@ def default_tree_param(
           min_num_points_in_node=min_num_points_in_node,
           max_depth=max_depth,
       ),
-      private_count,
+      data.num_points,
   )
