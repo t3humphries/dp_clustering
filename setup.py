@@ -32,7 +32,7 @@ setuptools.setup(
     description="Differential privacy learning algorithms",
     long_description_content_type="text/markdown",
     url="https://github.com/google/differential-privacy/",
-    packages=setuptools.find_packages(),
+    packages=["clustering", "clustering.demo"],
     install_requires=_parse_requirements("requirements.txt"),
     classifiers=[
         "Programming Language :: Python :: 3.7",
