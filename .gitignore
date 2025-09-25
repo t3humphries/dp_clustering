@@ -1,0 +1,6 @@
+# Build directories
+build/
+dist/
+
+# Egg info
+*.egg-info/
